@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Subjuntivo! スペイン語接続法現在 完全攻略アプリ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', 'Fredoka', sans-serif;
+            background-color: #FEFCE8; /* Soft light yellow background */
+        }
+        /* Neo-brutalist pop style shadows and borders */
+        .pop-card {
+            background-color: #FFFFFF;
+            border: 4px solid #1E293B;
+            box-shadow: 6px 6px 0px 0px #1E293B;
+            transition: all 0.2s ease;
+        }
+        .pop-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #1E293B;
+        }
+        .pop-btn {
+            background-color: #FACC15; /* Yellow-400 */
+            color: #1E293B;
+            border: 3px solid #1E293B;
+            box-shadow: 4px 4px 0px 0px #1E293B;
+            transition: all 0.1s ease;
+        }
+        .pop-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px 0px #1E293B;
+            background-color: #FDE047; /* Yellow-300 */
+        }
+        .pop-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px 0px #1E293B;
+        }
+        .pop-btn-disabled {
+            background-color: #E2E8F0;
+            color: #94A3B8;
+            border: 3px solid #94A3B8;
+            box-shadow: 4px 4px 0px 0px #94A3B8;
+            cursor: not-allowed;
+        }
+        /* Tab transitions */
+        .tab-active {
+            background-color: #FDE047; /* bright yellow */
+            transform: translateY(-4px);
+            border-bottom-width: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-12">
+
+    <!-- Top Header Banner -->
+    <header class="bg-yellow-400 border-b-4 border-slate-900 py-6 px-4 mb-8">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-left">
+                <span class="inline-block bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest border-2 border-slate-900 mb-1">¡Vamos!</span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                    <span>💡 Subjuntivo!</span>
+                    <span class="text-lg bg-white px-2 py-0.5 rounded-lg border-2 border-slate-900 text-slate-700">接続法現在</span>
+                </h1>
+                <p class="text-sm md:text-base font-bold text-slate-800 mt-1">直説法との違いをマスターして表現を広げよう！</p>
+            </div>
+            <!-- Interactive Trophy Box -->
+            <div class="bg-white border-3 border-slate-900 px-4 py-2 rounded-xl flex items-center gap-3 shadow-[4px_4px_0px_0px_#1E293B]">
+                <span class="text-3xl">🏆</span>
+                <div>
+                    <p class="text-xs font-bold text-slate-500">学習進捗度</p>
+                    <p class="text-lg font-black text-slate-800"><span id="solved-count">0</span> / 30 門クリア</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4">
+        <!-- Tab Navigation Buttons -->
+        <div class="flex gap-2 md:gap-4 mb-8 border-b-4 border-slate-900 pb-1">
+            <button onclick="switchTab('learn')" id="tab-learn" class="flex-1 py-3 px-2 text-center font-black rounded-t-xl border-t-4 border-x-4 border-slate-900 text-xs md:text-base bg-white transition-all">
+                📖 接続法の概要
+            </button>
+            <button onclick="switchTab('conjugate')" id="tab-conjugate" class="flex-1 py-3 px-2 text-center font-black rounded-t-xl border-t-4 border-x-4 border-slate-900 text-xs md:text-base bg-white transition-all">
+                📊 活用表
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="flex-1 py-3 px-2 text-center font-black rounded-t-xl border-t-4 border-x-4 border-slate-900 text-xs md:text-base bg-white transition-all">
+                ⚡ 練習問題
+            </button>
+        </div>
+
+        <!-- TAB 1: LEARN -->
+        <section id="content-learn" class="space-y-8">
+            <div class="pop-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2 text-slate-900">
+                    <span class="bg-yellow-300 p-1.5 rounded-lg border-2 border-slate-900">1</span>
+                    直説法と接続法ってどう違うの？
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6 mt-4">
+                    <!-- Indicative card -->
+                    <div class="bg-blue-50 border-3 border-slate-900 p-5 rounded-xl shadow-[4px_4px_0px_0px_#1E293B]">
+                        <span class="bg-blue-200 text-blue-900 font-bold px-3 py-1 rounded-full text-xs border border-blue-900">直説法 (Indicativo)</span>
+                        <h3 class="text-lg font-black mt-2 text-slate-900">客観的な「事実」の描写</h3>
+                        <p class="text-sm text-slate-700 mt-2">目の前で実際に起きていることや、本人が「事実」だと信じていることをそのまま述べます。</p>
+                        <div class="bg-white p-3 rounded-lg border-2 border-slate-900 mt-3 text-xs italic font-semibold">
+                            "Creo que ellos <strong>tienen</strong> mucho dinero."<br>
+                            <span class="text-slate-500 font-normal">（彼らはお金をたくさん持っていると私は思う ＝ 事実だと思っている）</span>
+                        </div>
+                    </div>
+                    <!-- Subjunctive card -->
+                    <div class="bg-amber-50 border-3 border-slate-900 p-5 rounded-xl shadow-[4px_4px_0px_0px_#1E293B]">
+                        <span class="bg-yellow-300 text-yellow-950 font-bold px-3 py-1 rounded-full text-xs border border-yellow-600">接続法 (Subjuntivo)</span>
+                        <h3 class="text-lg font-black mt-2 text-slate-900">主観や非現実の描写</h3>
+                        <p class="text-sm text-slate-700 mt-2">話者の頭の中にある「願望、感情、疑念、評価、可能性、仮定、否定命令」などを述べます。</p>
+                        <div class="bg-white p-3 rounded-lg border-2 border-slate-900 mt-3 text-xs italic font-semibold">
+                            "No creo que ellos <strong>tengan</strong> mucho dinero."<br>
+                            <span class="text-slate-500 font-normal">（彼らがたくさんお金を持っているとは思わない ＝ 疑念・主観的な否定）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic sentence formula -->
+            <div class="pop-card p-6 rounded-2xl bg-amber-50">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2 text-slate-900">
+                    <span class="bg-yellow-300 p-1.5 rounded-lg border-2 border-slate-900">2</span>
+                    接続法を使う基本ルール
+                </h2>
+                <p class="font-bold text-slate-700 mb-4">
+                    基本的には <span class="bg-yellow-200 px-1 border-b-2 border-slate-900">「主節の主語」と「従属節（que以下）の主語」が異なる場合</span> に接続法が使われます。
+                </p>
+                <div class="bg-white border-3 border-slate-900 p-4 rounded-xl text-center font-black text-sm md:text-base text-slate-800 shadow-[4px_4px_0px_0px_#1E293B]">
+                    主節の主語 <span class="text-red-500">≠</span> 従属節の主語<br>
+                    <span class="text-blue-600">［主節の動詞］</span> + <span class="bg-yellow-100 px-1.5 py-0.5 rounded border border-slate-900">que</span> + <span class="text-green-600">［従属節の主語 + 接続法動詞］</span>
+                </div>
+                <div class="mt-4 bg-white p-4 rounded-xl border-2 border-slate-900 text-xs md:text-sm space-y-2">
+                    <p class="font-bold text-slate-600">⚠️ 主語が同じ（同一）である場合は？</p>
+                    <p>queを使わず、原則として「<strong>不定詞（動詞の原形）</strong>」を用います。</p>
+                    <p class="italic text-slate-500 pl-4 border-l-4 border-slate-300">
+                        例：Quiero <strong>ayudar</strong> a Javier. (私はハビエルを助けたい ＝ 助けるのも「私」)<br>
+                        例：Quiero que me <strong>ayudes</strong>. (君に私を助けてほしい ＝ 助けるのは「君」)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trigger Cheat Sheet -->
+            <div class="pop-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2 text-slate-900">
+                    <span class="bg-yellow-300 p-1.5 rounded-lg border-2 border-slate-900">3</span>
+                    接続法を誘発するトリガー表現
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">※これら主節の動詞の後に 「que + 接続法」 が続きます（主語が異なる場合）。</p>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="border-2 border-slate-900 rounded-xl p-4 bg-rose-50">
+                        <h4 class="font-black text-rose-800 text-sm">💡 願望 (Querer, Esperar...)</h4>
+                        <p class="text-xs text-slate-600 mt-1">〜してほしい、〜であることを望む</p>
+                        <p class="text-xs font-mono font-semibold text-slate-800 bg-white p-2 rounded border border-slate-400 mt-2">Quiero que me <strong>ayudes</strong>.</p>
+                    </div>
+                    <div class="border-2 border-slate-900 rounded-xl p-4 bg-orange-50">
+                        <h4 class="font-black text-orange-800 text-sm">💡 依頼・命令・助言 (Pedir, Recomendar...)</h4>
+                        <p class="text-xs text-slate-600 mt-1">〜するように頼む、勧める</p>
+                        <p class="text-xs font-mono font-semibold text-slate-800 bg-white p-2 rounded border border-slate-400 mt-2">Te pido que <strong>digas</strong> la verdad.</p>
+                    </div>
+                    <div class="border-2 border-slate-900 rounded-xl p-4 bg-green-50">
+                        <h4 class="font-black text-green-800 text-sm">💡 感情 (Sentir, Alegrarse de...)</h4>
+                        <p class="text-xs text-slate-600 mt-1">〜で残念だ、〜で嬉しい</p>
+                        <p class="text-xs font-mono font-semibold text-slate-800 bg-white p-2 rounded border border-slate-400 mt-2">Siento mucho que no <strong>puedas</strong> ir.</p>
+                    </div>
+                    <div class="border-2 border-slate-900 rounded-xl p-4 bg-purple-50">
+                        <h4 class="font-black text-purple-800 text-sm">💡 否定意見 (No creer, No pensar...)</h4>
+                        <p class="text-xs text-slate-600 mt-1">〜とは思わない（※肯定なら直説法）</p>
+                        <p class="text-xs font-mono font-semibold text-slate-800 bg-white p-2 rounded border border-slate-400 mt-2">No creo que ellos <strong>tengan</strong> dinero.</p>
+                    </div>
+                    <div class="border-2 border-slate-900 rounded-xl p-4 bg-yellow-50 sm:col-span-2">
+                        <h4 class="font-black text-yellow-800 text-sm">💡 評価・可能性 (Es necesario que... / Es posible que...)</h4>
+                        <p class="text-xs text-slate-600 mt-1">〜する必要がある、〜する可能性がある</p>
+                        <p class="text-xs font-mono font-semibold text-slate-800 bg-white p-2 rounded border border-slate-400 mt-2">Es necesario que <strong>vayamos</strong> al aeropuerto antes de las diez.</p>
+                    </div>
+                </div>
+                <!-- Word Reference Tag -->
+                <div class="mt-6 text-center text-xs text-slate-400">
+                    ※ 本教材は大学の講義資料「2017年後期9接続法1.docx」を参考・引用して設計されています。
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: CONJUGATION -->
+        <section id="content-conjugate" class="space-y-8 hidden">
+            <!-- Summary Rules Box -->
+            <div class="pop-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-black mb-2 text-slate-900">接続法現在のつくり方</h2>
+                <p class="text-sm text-slate-700">
+                    直説法現在1人称単数（yo）の語尾 <strong>-o</strong> を取り、<strong>反対のグループの語尾</strong>をつけます！
+                </p>
+                <ul class="list-disc pl-5 text-sm mt-3 space-y-1 font-bold text-slate-700">
+                    <li><span class="text-red-600">-ar 動詞</span> ➔ <span class="bg-blue-100 text-blue-900 px-1 rounded">-er/-ir 動詞タイプ</span> の語尾（e, es, e, emos, éis, en）</li>
+                    <li><span class="text-blue-600">-er / -ir 動詞</span> ➔ <span class="bg-red-100 text-red-900 px-1 rounded">-ar 動詞タイプ</span> の語尾（a, as, a, amos, áis, an）</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Verbs Directory -->
+            <div class="pop-card p-6 rounded-2xl">
+                <h3 class="text-xl font-black mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🎯</span> 動詞の活用カード
+                </h3>
+
+                <!-- Subtabs for verb classification -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="switchConjGroup('regular')" id="btn-conj-regular" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 font-bold text-xs bg-yellow-300">
+                        ① 規則活用
+                    </button>
+                    <button onclick="switchConjGroup('yo-irr')" id="btn-conj-yo-irr" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 font-bold text-xs bg-white">
+                        ② yoが不規則な動詞
+                    </button>
+                    <button onclick="switchConjGroup('fully-irr')" id="btn-conj-fully-irr" class="px-3 py-1.5 rounded-lg border-2 border-slate-900 font-bold text-xs bg-white">
+                        ③ 完全に不規則な動詞
+                    </button>
+                </div>
+
+                <!-- Regular Conjugations Table -->
+                <div id="conj-group-regular" class="conj-group-content">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border-2 border-slate-900 bg-white">
+                            <thead>
+                                <tr class="bg-yellow-100 border-b-2 border-slate-900 text-xs md:text-sm">
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">人称</th>
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">limpiar <span class="font-normal block text-[10px] text-slate-500">(-ar動詞)</span></th>
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">comer <span class="font-normal block text-[10px] text-slate-500">(-er動詞)</span></th>
+                                    <th class="p-3 text-left">vivir <span class="font-normal block text-[10px] text-slate-500">(-ir動詞)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs md:text-sm font-semibold">
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">yo</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">e</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">a</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">a</span></td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">tú</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">es</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">as</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">as</span></td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">él / ella / Ud.</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">e</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">a</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">a</span></td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">nosotros/-as</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">emos</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">amos</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">amos</span></td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">vosotros/-as</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">éis</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">áis</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">áis</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">ellos / ellas / Uds.</td>
+                                    <td class="p-3 border-r-2 border-slate-900">limpi<span class="text-red-500 font-black">en</span></td>
+                                    <td class="p-3 border-r-2 border-slate-900">com<span class="text-blue-500 font-black">an</span></td>
+                                    <td class="p-3">viv<span class="text-blue-500 font-black">an</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Yo Irregular Verbs -->
+                <div id="conj-group-yo-irr" class="conj-group-content hidden space-y-4">
+                    <p class="text-xs text-slate-600 bg-yellow-50 p-2 rounded border border-yellow-300">
+                        直説法1人称単数（yo）の語幹を引き継ぐため、語幹全体が変則的になります。
+                    </p>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="border-2 border-slate-900 p-3 rounded-lg bg-slate-50 text-xs">
+                            <h4 class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">tener (直: tengo)</h4>
+                            <p>yo: <strong class="text-red-600">tenga</strong></p>
+                            <p>tú: <strong>tengas</strong></p>
+                            <p>él: <strong>tenga</strong></p>
+                            <p>nosotros: <strong>tengamos</strong></p>
+                            <p>vosotros: <strong>tengáis</strong></p>
+                            <p>ellos: <strong>tengan</strong></p>
+                        </div>
+                        <div class="border-2 border-slate-900 p-3 rounded-lg bg-slate-50 text-xs">
+                            <h4 class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">decir (直: digo)</h4>
+                            <p>yo: <strong class="text-red-600">diga</strong></p>
+                            <p>tú: <strong>digas</strong></p>
+                            <p>él: <strong>diga</strong></p>
+                            <p>nosotros: <strong>digamos</strong></p>
+                            <p>vosotros: <strong>digáis</strong></p>
+                            <p>ellos: <strong>digan</strong></p>
+                        </div>
+                        <div class="border-2 border-slate-900 p-3 rounded-lg bg-slate-50 text-xs">
+                            <h4 class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">poder (直: puedo)</h4>
+                            <p>yo: <strong class="text-red-600">pueda</strong></p>
+                            <p>tú: <strong>puedas</strong></p>
+                            <p>él: <strong>pueda</strong></p>
+                            <p class="text-slate-400">nosotros: <strong>podamos</strong> (oになります)</p>
+                            <p class="text-slate-400">vosotros: <strong>podáis</strong> (oになります)</p>
+                            <p>ellos: <strong>puedan</strong></p>
+                        </div>
+                        <div class="border-2 border-slate-900 p-3 rounded-lg bg-slate-50 text-xs">
+                            <h4 class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">venir (直: vengo)</h4>
+                            <p>yo: <strong class="text-red-600">venga</strong></p>
+                            <p>tú: <strong>vengas</strong></p>
+                            <p>él: <strong>venga</strong></p>
+                            <p>nosotros: <strong>vengamos</strong></p>
+                            <p>vosotros: <strong>vengáis</strong></p>
+                            <p>ellos: <strong>vengan</strong></p>
+                        </div>
+                        <div class="border-2 border-slate-900 p-3 rounded-lg bg-slate-50 text-xs">
+                            <h4 class="font-black text-slate-800 border-b border-slate-300 pb-1 mb-2">hacer (直: hago)</h4>
+                            <p>yo: <strong class="text-red-600">haga</strong></p>
+                            <p>tú: <strong>hagas</strong></p>
+                            <p>él: <strong>haga</strong></p>
+                            <p>nosotros: <strong>hagamos</strong></p>
+                            <p>vosotros: <strong>hagáis</strong></p>
+                            <p>ellos: <strong>hagan</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fully Irregular Verbs -->
+                <div id="conj-group-fully-irr" class="conj-group-content hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border-2 border-slate-900 bg-white">
+                            <thead>
+                                <tr class="bg-yellow-100 border-b-2 border-slate-900 text-xs md:text-sm">
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">人称</th>
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">ir <span class="font-normal block text-[10px] text-slate-500">(行く)</span></th>
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">ser <span class="font-normal block text-[10px] text-slate-500">(〜である)</span></th>
+                                    <th class="p-3 border-r-2 border-slate-900 text-left">estar <span class="font-normal block text-[10px] text-slate-500">(状態・位置)</span></th>
+                                    <th class="p-3 text-left">ver <span class="font-normal block text-[10px] text-slate-500">(見る)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs md:text-sm font-semibold">
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">yo</td>
+                                    <td class="p-3 border-r-2 border-slate-900 text-purple-600 font-bold">vaya</td>
+                                    <td class="p-3 border-r-2 border-slate-900 text-purple-600 font-bold">sea</td>
+                                    <td class="p-3 border-r-2 border-slate-900 text-purple-600 font-bold">esté</td>
+                                    <td class="p-3 text-purple-600 font-bold">vea</td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">tú</td>
+                                    <td class="p-3 border-r-2 border-slate-900">vayas</td>
+                                    <td class="p-3 border-r-2 border-slate-900">seas</td>
+                                    <td class="p-3 border-r-2 border-slate-900">estés</td>
+                                    <td class="p-3">veas</td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">él / ella / Ud.</td>
+                                    <td class="p-3 border-r-2 border-slate-900">vaya</td>
+                                    <td class="p-3 border-r-2 border-slate-900">sea</td>
+                                    <td class="p-3 border-r-2 border-slate-900">esté</td>
+                                    <td class="p-3">vea</td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">nosotros/-as</td>
+                                    <td class="p-3 border-r-2 border-slate-900">vayamos</td>
+                                    <td class="p-3 border-r-2 border-slate-900">seamos</td>
+                                    <td class="p-3 border-r-2 border-slate-900">estemos</td>
+                                    <td class="p-3">veamos</td>
+                                </tr>
+                                <tr class="border-b-2 border-slate-900">
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">vosotros/-as</td>
+                                    <td class="p-3 border-r-2 border-slate-900">vayáis</td>
+                                    <td class="p-3 border-r-2 border-slate-900">seáis</td>
+                                    <td class="p-3 border-r-2 border-slate-900">estéis</td>
+                                    <td class="p-3">veáis</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-r-2 border-slate-900 bg-slate-50">ellos / ellas / Uds.</td>
+                                    <td class="p-3 border-r-2 border-slate-900">vayan</td>
+                                    <td class="p-3 border-r-2 border-slate-900">sean</td>
+                                    <td class="p-3 border-r-2 border-slate-900">estén</td>
+                                    <td class="p-3">vean</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: QUIZ -->
+        <section id="content-quiz" class="space-y-8 hidden">
+            <!-- Quiz Start Dashboard -->
+            <div id="quiz-dashboard" class="space-y-6">
+                <div class="pop-card p-6 rounded-2xl text-center bg-yellow-50">
+                    <span class="text-5xl">⚡</span>
+                    <h2 class="text-3xl font-black text-slate-950 mt-4">練習問題にチャレンジ！</h2>
+                    <p class="text-sm font-bold text-slate-600 mt-2">レベル別に各10題（計30題）を解きながら力をつけましょう！</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Pattern A Select -->
+                    <div class="pop-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="bg-red-100 text-red-900 border border-red-400 font-black text-xs px-2.5 py-1 rounded-full uppercase">Level 1</span>
+                            <h3 class="text-xl font-black text-slate-900 mt-3">パターンA</h3>
+                            <p class="text-xs font-bold text-slate-500 mt-1">基礎・接続法現在の活用ドリル</p>
+                            <p class="text-sm text-slate-600 mt-3">動詞を主節と主語の関係性に合わせて、正しい接続法現在へと変化させよう！</p>
+                        </div>
+                        <button onclick="startQuiz('A')" class="pop-btn w-full py-3 rounded-xl font-bold text-sm mt-6">スタート！ 🚀</button>
+                    </div>
+
+                    <!-- Pattern B Select -->
+                    <div class="pop-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="bg-amber-100 text-amber-900 border border-amber-400 font-black text-xs px-2.5 py-1 rounded-full uppercase">Level 2</span>
+                            <h3 class="text-xl font-black text-slate-900 mt-3">パターンB</h3>
+                            <p class="text-xs font-bold text-slate-500 mt-1">中級・3大形式の識別ドリル</p>
+                            <p class="text-sm text-slate-600 mt-3">直説法か？接続法か？あるいは不定詞（動詞の原形）か？文脈を見極めて変化させよう！</p>
+                        </div>
+                        <button onclick="startQuiz('B')" class="pop-btn w-full py-3 rounded-xl font-bold text-sm mt-6">スタート！ 🚀</button>
+                    </div>
+
+                    <!-- Pattern C Select -->
+                    <div class="pop-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="bg-purple-100 text-purple-900 border border-purple-400 font-black text-xs px-2.5 py-1 rounded-full uppercase">Level 3</span>
+                            <h3 class="text-xl font-black text-slate-900 mt-3">パターンC</h3>
+                            <p class="text-xs font-bold text-slate-500 mt-1">応用・シチュエーション文完成</p>
+                            <p class="text-sm text-slate-600 mt-3">日常の場面にぴったりのスペイン語文になるように、総合力を活かして完成させよう！</p>
+                        </div>
+                        <button onclick="startQuiz('C')" class="pop-btn w-full py-3 rounded-xl font-bold text-sm mt-6">スタート！ 🚀</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Quiz Box (hidden by default) -->
+            <div id="quiz-active" class="hidden space-y-6">
+                <!-- Quiz Progress bar and stats -->
+                <div class="flex items-center justify-between gap-4">
+                    <button onclick="exitQuiz()" class="text-xs font-black px-3 py-1.5 border-2 border-slate-900 rounded-lg hover:bg-slate-100 bg-white shadow-[2px_2px_0px_0px_#1E293B]">
+                        🚪 中断して戻る
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-level-badge" class="bg-yellow-400 text-slate-900 border-2 border-slate-900 font-black text-xs px-3 py-1 rounded-full">Level A</span>
+                        <span class="text-sm font-bold text-slate-600"><span id="quiz-current-idx">1</span>/10</span>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden border-2 border-slate-900">
+                    <div id="quiz-progress-fill" class="bg-yellow-400 h-full border-r-2 border-slate-900" style="width: 10%;"></div>
+                </div>
+
+                <!-- Main Quiz Card -->
+                <div class="pop-card p-6 rounded-3xl bg-white relative overflow-hidden">
+                    <!-- Category Icon top corner -->
+                    <div class="absolute right-4 top-4 text-4xl opacity-15 select-none" id="quiz-bg-emoji">📝</div>
+
+                    <p class="text-xs font-black text-yellow-600 uppercase tracking-widest mb-1" id="quiz-context-title">文脈をチェック！</p>
+                    <h3 class="text-lg md:text-xl font-black text-slate-950 mb-6 leading-relaxed" id="quiz-instruction-jp">
+                        日本語:
+                    </h3>
+
+                    <!-- Spanish sentence template -->
+                    <div class="bg-slate-50 border-2 border-slate-900 p-5 rounded-2xl mb-6">
+                        <div class="text-base md:text-lg font-bold text-slate-800 leading-relaxed flex flex-wrap items-center gap-y-2 gap-x-1" id="quiz-spanish-template">
+                            <!-- JS will inject dynamic sentence here with interactive input -->
+                        </div>
+                    </div>
+
+                    <!-- Input / Answer Area -->
+                    <div class="space-y-4">
+                        <label for="user-answer-input" class="block text-xs font-black text-slate-500">ここに英数字で入力：</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="user-answer-input" autocomplete="off" placeholder="ここに動詞の変化形を入力"
+                                   class="flex-1 px-4 py-3 border-3 border-slate-900 rounded-xl font-bold text-slate-800 text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-yellow-50/20">
+                            <button onclick="submitAnswer()" id="btn-submit-ans" class="pop-btn py-3 px-6 rounded-xl font-black text-sm whitespace-nowrap">回答する 判定！</button>
+                            <button onclick="nextQuestion()" id="btn-next-quest" class="pop-btn-disabled py-3 px-6 rounded-xl font-black text-sm whitespace-nowrap hidden">次へ進む ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Special Accented Keyboard -->
+                    <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200">
+                        <p class="text-[10px] font-bold text-slate-400 mb-2">タップして特殊文字を入力：</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="insertAccented('á')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">á</button>
+                            <button onclick="insertAccented('é')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">é</button>
+                            <button onclick="insertAccented('í')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">í</button>
+                            <button onclick="insertAccented('ó')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">ó</button>
+                            <button onclick="insertAccented('ú')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">ú</button>
+                            <button onclick="insertAccented('ñ')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">ñ</button>
+                            <button onclick="insertAccented('ü')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">ü</button>
+                            <button onclick="insertAccented('í')" class="px-3 py-1.5 border border-slate-400 rounded bg-slate-50 font-black text-xs hover:bg-yellow-200 active:scale-95">Í</button>
+                        </div>
+                    </div>
+
+                    <!-- Explanation/Feedback Panel (hidden initially) -->
+                    <div id="quiz-feedback" class="mt-6 p-4 rounded-xl border-3 border-slate-900 hidden">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span id="feedback-emoji" class="text-2xl">🎉</span>
+                            <h4 id="feedback-title" class="font-black text-lg">正解！</h4>
+                        </div>
+                        <p id="feedback-correction" class="text-sm font-semibold mb-2"></p>
+                        <p id="feedback-desc" class="text-xs text-slate-600 leading-relaxed bg-white/70 p-3 rounded-lg border border-slate-200"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div id="quiz-result" class="pop-card p-8 rounded-3xl text-center space-y-6 hidden bg-yellow-50 relative">
+                <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full rounded-3xl"></canvas>
+                <div class="relative z-10 space-y-6">
+                    <span class="text-6xl inline-block animate-bounce">🏆</span>
+                    <h2 class="text-3xl font-black text-slate-900">レベル終了！</h2>
+                    <p class="text-lg font-bold text-slate-600">お疲れ様でした！結果は次の通りです：</p>
+
+                    <div class="inline-block bg-white border-4 border-slate-900 py-4 px-8 rounded-2xl shadow-[4px_4px_0px_0px_#1E293B]">
+                        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">得点</p>
+                        <p class="text-5xl font-black text-slate-900 mt-1"><span id="result-score">0</span> / 10</p>
+                    </div>
+
+                    <p id="result-message" class="text-sm font-black text-yellow-800 max-w-md mx-auto"></p>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                        <button onclick="restartLevel()" class="pop-btn py-3 px-6 rounded-xl font-black text-sm">もう一度挑戦 🔄</button>
+                        <button onclick="exitQuiz()" class="bg-white border-3 border-slate-900 py-3 px-6 rounded-xl font-black text-sm shadow-[4px_4px_0px_0px_#1E293B] hover:bg-slate-100 active:scale-95">レベル選択に戻る 🚪</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- QUIZ DATA BASE ---
+        const QUIZ_DATA = {
+            A: [
+                {
+                    jp: "1. 私は君にフアンを助けてほしい。(ayudar)",
+                    template: "Quiero que tú [___] a Juan.",
+                    answer: "ayudes",
+                    verb: "ayudar",
+                    hint: "túに対する-ar動詞の接続法現在形。語尾は -es です。",
+                    desc: "願望の表現 'Quiero que...' の後に続くため、接続法現在が使われます。ayudarのtúに対する接続法現在は 'ayudes' です。"
+                },
+                {
+                    jp: "2. 私は君にこの本を読むことを勧めます。(leer)",
+                    template: "Te aconsejo que tú [___] este libro.",
+                    answer: "leas",
+                    verb: "leer",
+                    hint: "túに対する-er動詞の接続法現在形。語尾は -as です。",
+                    desc: "助言の表現 'Te aconsejo que...' に導かれる従属節で、主節と主語が異なるため接続法になります。leerは -er動詞なので、接続法現在の語尾は -arタイプになります。"
+                },
+                {
+                    jp: "3. 先生は私たちにもっと勉強するように頼みます。(estudiar)",
+                    template: "El profesor nos pide que nosotros [___] más.",
+                    answer: "estudiemos",
+                    verb: "estudiar",
+                    hint: "nosotrosに対する-ar動詞の接続法現在形。語尾は -emos です。",
+                    desc: "依頼・要求の表現 'pedir que...' の従属節です。estudiarは規則活用なので、nosotrosに対する接続法は 'estudiemos' です。"
+                },
+                {
+                    jp: "4. 今日は君たちが台所を掃除するほうがよい。(limpiar)",
+                    template: "Es mejor que vosotros [___] la cocina hoy.",
+                    answer: "limpiéis",
+                    verb: "limpiar",
+                    hint: "vosotrosに対する-ar動詞の接続法現在形。アクセント記号に注意！",
+                    desc: "評価の表現 'Es mejor que...' は従属節に接続法を取ります。limpiarのvosotrosに対する接続法現在は 'limpiéis' となります。"
+                },
+                {
+                    jp: "5. 今日彼らが来られないのがとても残念です。(poder)",
+                    template: "Siento mucho que ellos no [___] venir hoy.",
+                    answer: "puedan",
+                    verb: "poder",
+                    hint: "ellosに対する1人称不規則動詞 poder。語幹のoがueに変化します。",
+                    desc: "感情の表現 'Siento que...' の後に接続法が使われます。poderの1人称単数はpuedoであるため、接続法の語幹はpued-となり、ellos形は 'puedan' です。"
+                },
+                {
+                    jp: "6. 君がこの夏スペインに行くのがとても嬉しいです。(ir)",
+                    template: "Me alegro de que tú [___] a España este verano.",
+                    answer: "vayas",
+                    verb: "ir",
+                    hint: "完全に不規則な動詞 ir のtú形です。",
+                    desc: "感情のトリガー 'Me alegro de que...' の後なので接続法。irの接続法は vaya, vayas, vaya... と完全に不規則な変化をとります。"
+                },
+                {
+                    jp: "7. 明日、天気が良い可能性があります。(hacer)",
+                    template: "Es posible que mañana [___] buen tiempo.",
+                    answer: "haga",
+                    verb: "hacer",
+                    hint: "hacerの3人称単数形。直説法現在1人称単数が hago であることを思い出しましょう。",
+                    desc: "可能性の表現 'Es posible que...' を使用しています。hacerの直説法単数1人称 hago から 'haga' に変化します。主語が「天候（3人称単数）」なので 'haga' です。"
+                },
+                {
+                    jp: "8. 彼女が私の電話番号を持っているとは思いません。(tener)",
+                    template: "No creo que ella [___] mi número de teléfono.",
+                    answer: "tenga",
+                    verb: "tener",
+                    hint: "tenerの3人称単数。直説法1人称単数の tengo から変化します。",
+                    desc: "意見の否定 'No creo que...' は接続法を要求します（肯定の Creo que は直説法）。tengoの語尾を取って反対の語尾をつけるため、ella形は 'tenga' です。"
+                },
+                {
+                    jp: "9. 私たちは8時に駅にいる必要があります。(estar)",
+                    template: "Es necesario que nosotros [___] en la estación a las ocho.",
+                    answer: "estemos",
+                    verb: "estar",
+                    hint: "estarの不規則活用（nosotros形）。",
+                    desc: "必要性を表す 'Es necesario que...' に導かれます。estarの接続法は esté, estés, esté, estemos, estéis, estén となり、nosotros形は 'estemos'（アクセントなし）です。"
+                },
+                {
+                    jp: "10. あなたのご家族が健康であることを望みます。(ser)",
+                    template: "Deseo que tu familia [___] muy feliz.",
+                    answer: "sea",
+                    verb: "ser",
+                    hint: "tu familiaは「単数扱い」です。serの接続法現在形（単数3人称）。",
+                    desc: "願望の 'Deseo que...' の後に接続法を置きます。不規則動詞 ser の接続法3人称単数は 'sea' です。tu familia（家族）は集合名詞なので単数形として扱います。"
+                }
+            ],
+            B: [
+                {
+                    jp: "1. 私は来年スペインに行きたい。(ir)",
+                    template: "Quiero [___] a España el año que viene.",
+                    answer: "ir",
+                    verb: "ir",
+                    hint: "主節の主語「私」と、行きたい主語「私」が同一です。",
+                    desc: "主語が同じ（どちらも「私」）場合、queは不要で、動詞は「不定詞（原形）」になります。したがって 'ir' が正解です。"
+                },
+                {
+                    jp: "2. 私は君に私と一緒にパーティーに行ってほしい。(ir)",
+                    template: "Quiero que tú [___] conmigo a la fiesta.",
+                    answer: "vayas",
+                    verb: "ir",
+                    hint: "「私が望む」と「君が行く」で主語が異なります。接続法を使用しましょう。",
+                    desc: "主語が異なる願望表現なので、queの後ろは接続法現在になります。irのtú形は 'vayas' です。"
+                },
+                {
+                    jp: "3. 今日は午後から雨が降ると思います。(llover)",
+                    template: "Creo que hoy [___] por la tarde.",
+                    answer: "llueve",
+                    verb: "llover",
+                    hint: "Creo que (肯定) の後は、確信を伴うため直説法になります。",
+                    desc: "意見の肯定 'Creo que...' の後ろは「事実」を述べるため直説法現在になります。lloverの直説法現在3人称単数は 'llueve' です。"
+                },
+                {
+                    jp: "4. 今日は午後から雨が降るとは思いません。(llover)",
+                    template: "No creo que hoy [___] por la tarde.",
+                    answer: "llueva",
+                    verb: "llover",
+                    hint: "No creo que (否定) の後は、疑惑があるため接続法になります。",
+                    desc: "意見の否定 'No creo que...' の後ろは、疑念を表現するため接続法現在になります。lloverの接続法現在3人称単数は 'llueva' です。"
+                },
+                {
+                    jp: "5. 今日はご一緒できなくてとても残念です。(poder)",
+                    template: "Siento mucho no [___] acompañarte hoy.",
+                    answer: "poder",
+                    verb: "poder",
+                    hint: "残念に思う「私」と、一緒に行けない「私」は主語が同じです。",
+                    desc: "主節と従属節の主語が同じなので、queなしで不定詞（原形）が続きます。よって 'poder' が正解です。"
+                },
+                {
+                    jp: "6. 今日君が来られないのがとても残念です。(poder)",
+                    template: "Siento mucho que tú no [___] venir hoy.",
+                    answer: "puedas",
+                    verb: "poder",
+                    hint: "主語が「私」と「君」で異なります。接続法になります。",
+                    desc: "感情の表現で、主語が異なるため 'que + 接続法' になります。poderのtúに対する接続法現在は 'puedas' です。"
+                },
+                {
+                    jp: "7. スペイン語の試験に合格することを願っています。(aprobar)",
+                    template: "Espero [___] el examen de español.",
+                    answer: "aprobar",
+                    verb: "aprobar",
+                    hint: "願うのも、試験を受けるのも「私」です。",
+                    desc: "主節と従属節の主語が同一（私）であるため、queは使わず不定詞にします。よって原形 'aprobar' が正解です。"
+                },
+                {
+                    jp: "8. 君がスペイン語の試験に合格することを願っています。(aprobar)",
+                    template: "Espero que tú [___] el examen de español.",
+                    answer: "apruebes",
+                    verb: "aprobar",
+                    hint: "主語が「私」と「君」に分かれます。接続法になります。aprobarの語幹母音変化(o->ue)に注目。",
+                    desc: "主語が異なる願望表現なので、queの後ろは接続法になります。aprobarのtúに対する接続法現在は 'apruebes' です。"
+                },
+                {
+                    jp: "9. ロサが毎日たくさん勉強しているというのは本当です。(estudiar)",
+                    template: "Es verdad que Rosa [___] mucho todos los días.",
+                    answer: "estudia",
+                    verb: "estudiar",
+                    hint: "Es verdad (真実である) は客観的な事実の肯定なので直説法になります。",
+                    desc: "確実性の高い客観的真実を言う 'Es verdad que...' の後は直説法が選ばれます。Rosa(3人称単数)の直説法現在形は 'estudia' です。"
+                },
+                {
+                    jp: "10. ロサが今部屋で勉強している可能性があります。(estudiar)",
+                    template: "Es posible que Rosa [___] en su habitación ahora.",
+                    answer: "estudie",
+                    verb: "estudiar",
+                    hint: "Es posible (〜の可能性がある) は可能性・推量なので接続法になります。",
+                    desc: "可能性や推量を示す 'Es posible que...' の後は、主観的な仮定を表すため接続法現在になります。Rosaに対する接続法現在は 'estudie' です。"
+                }
+            ],
+            C: [
+                {
+                    jp: "1. 【助言】君に毎日部屋を掃除することを勧めます。(limpiar)",
+                    template: "Te recomiendo que [___] la habitación todos los días.",
+                    answer: "limpies",
+                    verb: "limpiar",
+                    hint: "助言の Te recomiendo que。主語はtúです。",
+                    desc: "助言を表す 'Te recomiendo que...' は接続法を導きます。túに対する接続法現在なので 'limpies' です。"
+                },
+                {
+                    jp: "2. 【願望】日本食が気に入ってくれるといいな。(gustar)",
+                    template: "Espero que te [___] la comida japonesa.",
+                    answer: "guste",
+                    verb: "gustar",
+                    hint: "主語は 'la comida japonesa' (単数3人称) です。受け取る人(te)ではなくモノが主語です。",
+                    desc: "Espero que + 接続法。gustar動詞の主語は 'la comida japonesa'（単数3人称）になるため、接続法現在3人称単数形の 'guste' が入ります。"
+                },
+                {
+                    jp: "3. 【残念】旅行に行けなくて本当に残念です。(poder)",
+                    template: "Siento mucho que no [___] ir al viaje.",
+                    answer: "puedas",
+                    verb: "poder",
+                    hint: "「君が行けないこと」を残念がっています。tú形。",
+                    desc: "Siento mucho que... (感情のトリガー) の後に続くため、接続法現在になります。túが主語なので 'puedas' が正解です。"
+                },
+                {
+                    jp: "4. 【否定意見】彼らがそんなにたくさんのお金を持っているとは思えません。(tener)",
+                    template: "No creo que ellos [___] tanto dinero.",
+                    answer: "tengan",
+                    verb: "tener",
+                    hint: "No creo que (否定) ＋彼ら(ellos)に対する接続法。",
+                    desc: "No creo que... の後は意見の否定なので、確証のないこととして接続法現在になります。ellosが主語なので、tenerの接続法は 'tengan' です。"
+                },
+                {
+                    jp: "5. 【同主語】今夜のパーティーに行けると良いな。(ir)",
+                    template: "Espero [___] a la fiesta de esta noche.",
+                    answer: "ir",
+                    verb: "ir",
+                    hint: "願うのも、行くのも同じ「私」です。queはありません。",
+                    desc: "主語が「私」で同一のため、queを使わずに不定詞（動詞の原形）が接続します。したがって原形の 'ir' です。"
+                },
+                {
+                    jp: "6. 【肯定意見】彼は真実を話してくれていると確信しています。(decir)",
+                    template: "Creo que él [___] la verdad.",
+                    answer: "dice",
+                    verb: "decir",
+                    hint: "Creo que (肯定意見) の後は事実の確信として直説法になります。decirの直説法3人称単数は？",
+                    desc: "肯定の意見 'Creo que...' は「事実」として捉えるため直説法現在になります。decirの3人称単数の直説法現在は 'dice' です。"
+                },
+                {
+                    jp: "7. 【要求】君に本当のことを言ってほしい。(decir)",
+                    template: "Te pido que [___] la verdad.",
+                    answer: "digas",
+                    verb: "decir",
+                    hint: "Te pido que (要求) ＋君(tú)に対する接続法。decirの直説法1人称単数はdigoでした。",
+                    desc: "要求・命令を意味する 'pedir que...' の後は接続法になります。decirは直説法現在1人称単数 'digo' から派生して、tú形は 'digas' となります。"
+                },
+                {
+                    jp: "8. 【評価】10時前に空港へ行く必要があります。(ir)",
+                    template: "Es necesario que [___] al aeropuerto antes de las diez.",
+                    answer: "vayamos",
+                    verb: "ir",
+                    hint: "私たちは10時前に行く必要がある（nosotros）。irの接続法現在形。",
+                    desc: "必要性の表現 'Es necesario que...' は、その後の動作に接続法をとります。nosotros(私たち)に対するirの接続法現在形は 'vayamos' です。"
+                },
+                {
+                    jp: "9. 【評価】ロサがパーティーに来ないなんて珍しい。(venir)",
+                    template: "Es raro que Rosa no [___] a la fiesta.",
+                    answer: "venga",
+                    verb: "venir",
+                    hint: "Es raro que (珍しい) ＋ロサ(3人称単数)に対する接続法。venirは直説法1人称単数 vengo です。",
+                    desc: "評価を表す 'Es raro que...' の後は接続法になります。venirは直説法1人称単数 vengo から語幹をとって、単数3人称接続法現在形は 'venga' となります。"
+                },
+                {
+                    jp: "10. 【願望】あなたの家族がみんな元気でいることを祈ります。(estar)",
+                    template: "Deseo que tu familia [___] muy bien.",
+                    answer: "esté",
+                    verb: "estar",
+                    hint: "tu familiaは「単数扱い」です。estarの3人称単数接続法現在。アクセント記号を忘れずに！",
+                    desc: "願望の 'Deseo que...' の後に接続法を置きます。tu familia(単数名詞)を主語とする不規則動詞 estar の接続法現在は 'esté' (3人称単数)です。語尾にアクセント記号がつきます。"
+                }
+            ]
+        };
+
+        // --- STREAMING_CHUNK: Managing Application States ---
+        // State variables
+        let currentTab = 'learn';
+        let currentLevel = null; // 'A', 'B', or 'C'
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let solvedDatabase = JSON.parse(localStorage.getItem('spanish_subj_progress')) || { A: 0, B: 0, C: 0 };
+
+        // Audio synthesizer wrapper using Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            // Check if context is suspended (browser autoplay policy)
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // Happy high double-beep
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else if (type === 'incorrect') {
+                // Sad buzzer sound
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } else if (type === 'fanfare') {
+                // Ascending major chord
+                const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+                notes.forEach((freq, i) => {
+                    const noteOsc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    noteOsc.type = 'triangle';
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(audioCtx.destination);
+                    noteOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.1);
+                    noteGain.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.1);
+                    noteGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.1 + 0.4);
+                    noteOsc.start(audioCtx.currentTime + i * 0.1);
+                    noteOsc.stop(audioCtx.currentTime + i * 0.1 + 0.4);
+                });
+            }
+        }
+
+        // Tab system
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Hide all contents
+            document.getElementById('content-learn').classList.add('hidden');
+            document.getElementById('content-conjugate').classList.add('hidden');
+            document.getElementById('content-quiz').classList.add('hidden');
+
+            // Reset tab styles
+            document.getElementById('tab-learn').className = document.getElementById('tab-learn').className.replace('tab-active', 'bg-white');
+            document.getElementById('tab-conjugate').className = document.getElementById('tab-conjugate').className.replace('tab-active', 'bg-white');
+            document.getElementById('tab-quiz').className = document.getElementById('tab-quiz').className.replace('tab-active', 'bg-white');
+
+            // Show active content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            
+            // Activate style
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = activeBtn.className.replace('bg-white', 'tab-active');
+
+            if (tabName === 'quiz' && currentLevel !== null) {
+                // Resume ongoing quiz if any
+                document.getElementById('quiz-dashboard').classList.add('hidden');
+                document.getElementById('quiz-active').classList.remove('hidden');
+            } else if (tabName === 'quiz') {
+                // Back to quiz levels list
+                document.getElementById('quiz-dashboard').classList.remove('hidden');
+                document.getElementById('quiz-active').classList.add('hidden');
+                document.getElementById('quiz-result').classList.add('hidden');
+            }
+        }
+
+        // Conjugations Groups toggle
+        function switchConjGroup(groupId) {
+            document.getElementById('conj-group-regular').classList.add('hidden');
+            document.getElementById('conj-group-yo-irr').classList.add('hidden');
+            document.getElementById('conj-group-fully-irr').classList.add('hidden');
+
+            document.getElementById('btn-conj-regular').className = document.getElementById('btn-conj-regular').className.replace('bg-yellow-300', 'bg-white');
+            document.getElementById('btn-conj-yo-irr').className = document.getElementById('btn-conj-yo-irr').className.replace('bg-yellow-300', 'bg-white');
+            document.getElementById('btn-conj-fully-irr').className = document.getElementById('btn-conj-fully-irr').className.replace('bg-yellow-300', 'bg-white');
+
+            document.getElementById(`conj-group-${groupId}`).classList.remove('hidden');
+            document.getElementById(`btn-conj-${groupId}`).className = document.getElementById(`btn-conj-${groupId}`).className.replace('bg-white', 'bg-yellow-300');
+        }
+
+        // Character helper keyboard
+        function insertAccented(char) {
+            const input = document.getElementById('user-answer-input');
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const text = input.value;
+            const before = text.substring(0, start);
+            const after  = text.substring(end, text.length);
+            
+            input.value = before + char + after;
+            input.focus();
+            
+            // Reposition cursor
+            input.selectionStart = input.selectionEnd = start + 1;
+        }
+
+        // Update solved statistics
+        function updateProgressStats() {
+            const total = solvedDatabase.A + solvedDatabase.B + solvedDatabase.C;
+            document.getElementById('solved-count').innerText = total;
+        }
+
+        // --- QUIZ GAMEPLAY FUNCTIONS ---
+        function startQuiz(levelCode) {
+            currentLevel = levelCode;
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+
+            // UI Adjustments
+            document.getElementById('quiz-dashboard').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-level-badge').innerText = `Level ${levelCode}`;
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const questions = QUIZ_DATA[currentLevel];
+            const currentQ = questions[currentQuestionIndex];
+
+            // Progress bar and index
+            document.getElementById('quiz-current-idx').innerText = currentQuestionIndex + 1;
+            const progressPct = ((currentQuestionIndex + 1) / 10) * 100;
+            document.getElementById('quiz-progress-fill').style.width = `${progressPct}%`;
+
+            // Reset inputs and buttons
+            const inputField = document.getElementById('user-answer-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            inputField.className = "flex-1 px-4 py-3 border-3 border-slate-900 rounded-xl font-bold text-slate-800 text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-yellow-50/20";
+            
+            document.getElementById('btn-submit-ans').classList.remove('hidden');
+            document.getElementById('btn-next-quest').classList.add('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            // Set question content
+            document.getElementById('quiz-instruction-jp').innerText = currentQ.jp;
+            
+            // Build visual sentence with input placeholder
+            const parts = currentQ.template.split('[___]');
+            const templateContainer = document.getElementById('quiz-spanish-template');
+            templateContainer.innerHTML = '';
+            
+            const beforeText = document.createElement('span');
+            beforeText.innerText = parts[0];
+            templateContainer.appendChild(beforeText);
+
+            const inputHighlight = document.createElement('span');
+            inputHighlight.id = 'quiz-sentence-gap';
+            inputHighlight.className = "px-3 py-1 bg-yellow-200 border-2 border-slate-900 rounded-lg text-slate-800 font-black animate-pulse";
+            inputHighlight.innerText = `(${currentQ.verb})`;
+            templateContainer.appendChild(inputHighlight);
+
+            if (parts[1]) {
+                const afterText = document.createElement('span');
+                afterText.innerText = parts[1];
+                templateContainer.appendChild(afterText);
+            }
+
+            // Set background decor emoji
+            const emojis = { 'A': '📝', 'B': '⚖️', 'C': '🌟' };
+            document.getElementById('quiz-bg-emoji').innerText = emojis[currentLevel] || '💡';
+
+            // Focus on text box
+            setTimeout(() => inputField.focus(), 50);
+        }
+
+        function submitAnswer() {
+            const questions = QUIZ_DATA[currentLevel];
+            const currentQ = questions[currentQuestionIndex];
+            const rawUserAns = document.getElementById('user-answer-input').value.trim();
+            const normalizedUserAns = rawUserAns.toLowerCase();
+            const correctAns = currentQ.answer.toLowerCase();
+
+            if (!rawUserAns) {
+                // Don't submit empty answers
+                return;
+            }
+
+            const isCorrect = (normalizedUserAns === correctAns);
+            userAnswers.push({
+                question: currentQ,
+                user: rawUserAns,
+                correct: isCorrect
+            });
+
+            // Play Synth audio
+            if (isCorrect) {
+                playSound('correct');
+                score++;
+            } else {
+                playSound('incorrect');
+            }
+
+            // Display Feedback Box
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackCorrection = document.getElementById('feedback-correction');
+            const feedbackDesc = document.getElementById('feedback-desc');
+            const sentenceGap = document.getElementById('quiz-sentence-gap');
+            const inputField = document.getElementById('user-answer-input');
+
+            feedbackBox.classList.remove('hidden');
+            sentenceGap.classList.remove('animate-pulse');
+
+            if (isCorrect) {
+                feedbackBox.className = "mt-6 p-4 rounded-xl border-3 border-slate-900 bg-green-50 text-green-950";
+                feedbackEmoji.innerText = "🎉";
+                feedbackTitle.innerText = "正解！ ¡Excelente!";
+                feedbackCorrection.innerText = "";
+                
+                sentenceGap.innerText = currentQ.answer;
+                sentenceGap.className = "px-3 py-1 bg-green-300 border-2 border-slate-900 rounded-lg text-slate-900 font-black";
+                inputField.className = "flex-1 px-4 py-3 border-3 border-green-600 rounded-xl font-bold text-green-800 text-lg bg-green-50";
+            } else {
+                feedbackBox.className = "mt-6 p-4 rounded-xl border-3 border-slate-900 bg-red-50 text-red-950";
+                feedbackEmoji.innerText = "😢";
+                feedbackTitle.innerText = "ざんねん！ ¡Qué pena!";
+                feedbackCorrection.innerHTML = `正解は <strong>${currentQ.answer}</strong> です。（あなたの回答: ${rawUserAns}）`;
+                
+                sentenceGap.innerText = currentQ.answer;
+                sentenceGap.className = "px-3 py-1 bg-red-300 border-2 border-slate-900 rounded-lg text-red-900 font-black";
+                inputField.className = "flex-1 px-4 py-3 border-3 border-red-600 rounded-xl font-bold text-red-800 text-lg bg-red-50";
+            }
+
+            feedbackDesc.innerHTML = `<strong>💡 解説:</strong> ${currentQ.desc}<br><span class="text-[10px] text-slate-400 block mt-1">ヒント: ${currentQ.hint}</span>`;
+
+            // Adjust button layouts
+            inputField.disabled = true;
+            document.getElementById('btn-submit-ans').classList.add('hidden');
+            document.getElementById('btn-next-quest').className = "pop-btn py-3 px-6 rounded-xl font-black text-sm whitespace-nowrap";
+            document.getElementById('btn-next-quest').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < 10) {
+                renderQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            document.getElementById('result-score').innerText = score;
+
+            // Save progress if better than previous
+            if (score > solvedDatabase[currentLevel]) {
+                solvedDatabase[currentLevel] = score;
+                localStorage.setItem('spanish_subj_progress', JSON.stringify(solvedDatabase));
+                updateProgressStats();
+            }
+
+            // Set message based on score
+            const msgEl = document.getElementById('result-message');
+            if (score === 10) {
+                msgEl.innerText = "✨ パーフェクト！驚異的な実力です！接続法現在のマスターとして自信を持って進みましょう！ ¡Magnífico!";
+                playSound('fanfare');
+                startConfetti();
+            } else if (score >= 7) {
+                msgEl.innerText = "👍 素晴らしい！かなりしっかりと接続法の感覚が掴めています。あと一息で完璧です！ ¡Buen trabajo!";
+                playSound('fanfare');
+            } else if (score >= 4) {
+                msgEl.innerText = "💪 惜しい！接続法のトリガーや活用が少し混同してしまったかも。概要や活用表をもう一度見直してみましょう！ ¡Ánimo!";
+            } else {
+                msgEl.innerText = "📚 伸び代たっぷりです！直説法と接続法、そして不定詞の使い分けを焦らず一歩ずつ復習してみましょう。 ¡Tú puedes!";
+            }
+        }
+
+        function restartLevel() {
+            startQuiz(currentLevel);
+        }
+
+        function exitQuiz() {
+            currentLevel = null;
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-dashboard').classList.remove('hidden');
+            stopConfetti();
+        }
+
+        // Enter key shortcut for submits
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                const submitBtn = document.getElementById('btn-submit-ans');
+                const nextBtn = document.getElementById('btn-next-quest');
+                if (submitBtn && !submitBtn.classList.contains('hidden')) {
+                    submitBtn.click();
+                } else if (nextBtn && !nextBtn.classList.contains('hidden')) {
+                    nextBtn.click();
+                }
+            }
+        });
+
+        // Canvas Confetti animation logic (Pure Vanilla Canvas implementation to keep single-file self-contained)
+        let canvas = document.getElementById("confetti-canvas");
+        let ctx = canvas.getContext("2d");
+        let animationFrameId = null;
+        let particles = [];
+
+        function startConfetti() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            particles = [];
+            
+            const colors = ["#FACC15", "#EF4444", "#3B82F6", "#10B981", "#8B5CF6", "#F97316"];
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let remaining = false;
+
+            particles.forEach((p, index) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+                if (p.y < canvas.height) {
+                    remaining = true;
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+            });
+
+            if (remaining) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        function stopConfetti() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Initial setup on load
+        window.onload = function() {
+            switchTab('learn');
+            updateProgressStats();
+        }
+    </script>
+</body>
+</html>
